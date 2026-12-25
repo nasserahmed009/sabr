@@ -1,0 +1,23 @@
+{
+  "name": "sabr",
+  "version": "0.1.0",
+  "description": "Shows Islamic dhikr in place of Claude's loading messages while it works",
+  "types": "./types/index.d.ts",
+  "userConfig": {
+    "script": {
+      "type": "string",
+      "title": "Script",
+      "description": "How the dhikr is written: arabic, transliteration, both, or translation (transliteration with its English meaning)",
+      "options": ["arabic", "transliteration", "both", "translation"],
+      "default": "arabic"
+    },
+    "seconds": {
+      "type": "number",
+      "title": "Seconds per dhikr",
+      "description": "How long each dhikr stays before the next one",
+      "min": 3,
+      "max": 300,
+      "default": 10
+    }
+  }
+}
