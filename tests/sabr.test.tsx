@@ -31,7 +31,8 @@ const draw = async ($: Engine, surface: 'terminal' | 'desktop' | 'vscode', props
     surface,
     props: { ...PROPS, ...props },
   })
-  const text = (await ui.find({ type: 'Text' }))?.text ?? ''
+  const texts = await ui.findAll({ type: 'Text' })
+  const text = texts.map(t => t.text.trim()).filter(Boolean).join(' · ').replaceAll('\uFEDF\uFEE0\uFEEA', 'لله')
   await ui.unmount()
 
   return text
@@ -67,6 +68,21 @@ test('a status message stays, after the dhikr', async ($, on) => {
 
   const text = await draw($, 'terminal', { message: 'Running tests' })
   expect(arabic.some(p => text === `${p} · Running tests`)).toBe(true)
+})
+
+test('in a terminal the dhikr is one Text, and "Allah" is spread over its cells', async ($, on) => {
+  const clock = engine(on)
+  await start($)
+
+  for (let i = 0; i < 60; i += 1) {
+    const ui = await $.ui.mount({ plugin: 'sabr', component: 'Spinner', requestId: 'main', surface: 'terminal', props: PROPS })
+    const text = (await ui.find({ type: 'Text' }))?.text ?? ''
+    await ui.unmount()
+
+    expect(arabic.includes(text.replaceAll('\uFEDF\uFEE0\uFEEA', 'لله'))).toBe(true)
+    expect(/لله(?!\p{L})/u.test(text)).toBe(false)
+    await clock.advance(10_000)
+  }
 })
 
 for (const [script, all] of [
