@@ -1,14 +1,15 @@
 {
   "name": "sabr",
-  "version": "0.1.1",
-  "description": "Shows Islamic dhikr in place of Claude's loading messages while it works",
+  "version": "0.2.0",
+  "description": "Shows Islamic dhikr and short duas in place of Claude's loading messages while it works",
+  "license": "MIT",
   "types": "./types/index.d.ts",
   "userConfig": {
     "script": {
       "type": "string",
-      "title": "Script",
-      "description": "How the dhikr is written: arabic, transliteration, both, or translation (transliteration with its English meaning)",
-      "options": ["arabic", "transliteration", "both", "translation"],
+      "title": "Display",
+      "description": "What to show: arabic, or translation (the Arabic with its English meaning beside it)",
+      "options": ["arabic", "translation"],
       "default": "arabic"
     },
     "seconds": {

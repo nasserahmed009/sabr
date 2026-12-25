@@ -85,15 +85,17 @@ test('in a terminal the dhikr is one Text, and "Allah" is spread over its cells'
   }
 })
 
-for (const [script, all] of [
-  ['transliteration', PHRASES.map(p => p.latin)],
-  ['both', PHRASES.map(p => `${p.latin} · ${p.arabic}`)],
-  ['translation', PHRASES.map(p => `${p.latin} (${p.meaning})`)],
-] as const) {
-  test(`script: ${script}`, { options: { script } }, async ($, on) => {
-    engine(on)
-    await start($)
+test('script: translation puts the English beside the Arabic', { options: { script: 'translation' } }, async ($, on) => {
+  engine(on)
+  await start($)
 
-    expect(all.includes(await draw($, 'terminal'))).toBe(true)
-  })
-}
+  const all = PHRASES.map(p => `${p.arabic} · ${p.meaning}`)
+  for (const surface of ['terminal', 'desktop', 'vscode'] as const) {
+    expect(all.includes(await draw($, surface))).toBe(true)
+  }
+})
+
+test('phrases are unique and fit an 80-column terminal with their meaning', () => {
+  expect(new Set(arabic).size).toBe(PHRASES.length)
+  expect(PHRASES.filter(p => `${p.arabic} · ${p.meaning}`.length > 78)).toEqual([])
+})
